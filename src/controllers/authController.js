@@ -3,6 +3,9 @@ import { User } from '../models/user.js';
 import bcrypt from 'bcrypt';
 import { createSession, setSessionCookies } from '../services/auth.js';
 import { Session } from '../models/session.js';
+import jwt from 'jsonwebtoken';
+import path from 'node:path';
+import fs from 'node:fs/promises';
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
@@ -96,4 +99,16 @@ export const refreshUserSession = async (req, res) => {
   res.status(200).json({
     message: 'Successfully refreshed a session!',
   });
+};
+
+export const requestResetEmail = async (req, res) => {
+  const { email } = req.body;
+  const user = await User.findOne({ email });
+  if (!user) {
+    throw createHttpError(404, 'User not found');
+  }
+  const token = jwt.sign({ sub: user._id, email }, process.env.JWT_SECRET, {
+    expiresIn: '20m',
+  });
+  const templatePath = path.resolve('');
 };
