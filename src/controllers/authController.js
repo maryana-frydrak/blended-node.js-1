@@ -110,5 +110,5 @@ export const requestResetEmail = async (req, res) => {
   const token = jwt.sign({ sub: user._id, email }, process.env.JWT_SECRET, {
     expiresIn: '20m',
   });
-  const templatePath = path.resolve('');
+  const templatePath = path.resolve('../templates/reset-password-email.html');
 };
